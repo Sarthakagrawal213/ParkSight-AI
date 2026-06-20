@@ -84,7 +84,7 @@ export default function Home() {
             Proactive parking enforcement intelligence for Bengaluru Traffic Police. Know where to deploy before congestion happens.
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 16, maxWidth: 440, marginBottom: 48 }}>
-            {[{ icon: Shield, value: "3", label: "Platform Features" }, { icon: Crosshair, value: "92%", label: "Accuracy" }, { icon: Users, value: "10+", label: "Stations" }].map(({ icon: Icon, value, label }) => (
+            {[{ icon: Shield, value: "3", label: "Platform Features" }, { icon: Crosshair, value: "24", label: "Hours Forecasted" }, { icon: Users, value: "30+", label: "Stations" }].map(({ icon: Icon, value, label }) => (
               <div key={label} style={{ borderRadius: 12, padding: 16, textAlign: "center", background: "hsl(222, 47%, 13%)", border: "1px solid hsl(217, 33%, 20%)" }}>
                 <Icon size={16} style={{ color: "hsl(38, 92%, 50%)", margin: "0 auto 8px" }} />
                 <div style={{ fontSize: 22, fontWeight: 700, fontFamily: "'Space Grotesk', sans-serif", color: "hsl(210, 40%, 98%)" }}>{value}</div>
