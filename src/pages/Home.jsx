@@ -32,30 +32,40 @@ export default function Home() {
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
 
-  useEffect(() => {
-    async function loadStations() {
-      try {
-        const res = await fetch(
-          "https://parksightai.onrender.com/stations"
-        );
+  const [loadingStations, setLoadingStations] = useState(true);
 
-        const data = await res.json();
+useEffect(() => {
+  async function initialize() {
+    try {
+      setLoadingStations(true);
 
-        if (Array.isArray(data)) {
-          setStations(data);
+      // Wake Render backend immediately
+      fetch("https://parksightai.onrender.com/")
+        .catch(() => {});
 
-          if (data.length > 0) {
-            setStation(data[0]);
-          }
+      const res = await fetch(
+        "https://parksightai.onrender.com/stations"
+      );
+
+      const data = await res.json();
+
+      if (Array.isArray(data)) {
+        setStations(data);
+
+        if (data.length > 0) {
+          setStation(data[0]);
         }
-      } catch (err) {
-        console.error(err);
       }
+
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setLoadingStations(false);
     }
+  }
 
-    loadStations();
-  }, []);
-
+  initialize();
+}, []);
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true); setError(null); setResult(null);
@@ -63,7 +73,27 @@ export default function Home() {
     catch (err) { setError(err.message || "Failed to fetch deployment plan"); }
     finally { setLoading(false); }
   };
+  if (loadingStations) {
+  return (
+    <div
+      style={{
+        minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        alignItems: "center",
+        background: "hsl(222,47%,11%)",
+        color: "white",
+      }}
+    >
+      <h2> Initializing AI Engine...</h2>
 
+      {/* <p>
+        Backend may take up to 30–60 seconds
+      </p> */}
+    </div>
+  );
+}
   return (
     <div style={{ minHeight: "100vh", background: "hsl(222, 47%, 11%)" }}>
       {/* Hero */}
